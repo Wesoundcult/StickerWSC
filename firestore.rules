@@ -1,0 +1,11 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Hanya 5 koleksi yang dipakai situs ini. Selain itu ditolak.
+    match /members/{id}  { allow read, write: if true; }
+    match /history/{id}  { allow read, write: if true; }
+    match /stock/{id}    { allow read, write: if true; }
+    match /locks/{id}    { allow read, write: if true; }
+    match /removed/{id}  { allow read, write: if true; }
+  }
+}

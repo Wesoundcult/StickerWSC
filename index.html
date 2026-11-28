@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sticker Gacha</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap">
+<script>document.write('<link rel="stylesheet" href="css/style.css?v=' + Date.now() + '">');</script>
+</head>
+<body>
+<div id="stage">
+<div class="art" id="art" aria-hidden="true"></div>
+<div class="tvbg" aria-hidden="true"></div>
+<div class="tvfx" aria-hidden="true"></div>
+<div class="deco" role="group" aria-label="Arcade controls"><button type="button" class="bk" id="vback" aria-label="Back"><span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></span></button><button type="button" class="en" id="vent" aria-label="Enter"><span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></span></button><div class="star"><img alt=""><span>GACHA</span></div><div class="dots"><i></i><i></i><i></i><i></i></div><div class="joy"><span class="base"></span><span class="arm"><i></i></span></div></div>
+<div class="wrap">
+  <header class="hero">
+    <h1 aria-label="Sticker Gacha"><span>STICKER</span><span>GACHA</span></h1>
+  </header>
+
+  <ol class="steps" id="steps" aria-label="Steps">
+    <li data-s="1"><span>1</span>Rules</li><li data-s="2"><span>2</span>USN</li><li data-s="3"><span>3</span>Gacha</li>
+  </ol>
+
+  <div class="page" id="p1">
+  <section class="rules2" aria-labelledby="h-rule">
+    <h2 class="sec" id="h-rule">Rules</h2>
+    <div class="clock" aria-label="Current time in Jakarta"><span id="clk">--:--:--</span><small id="clkd">WIB</small></div>
+    <ol>
+      <li>Enter your <b>registered USN</b> to start. Every USN has its own quota.</li>
+      <li id="rule-open">The gacha opens on <b>Monday, 30 November 2026, 00:00 WIB</b>. Every member gets <b>1 gacha chance per week</b>, reset every <b>Monday 00:00 WIB</b>, so choose your moment!</li>
+      <li>Luck is fully random. Any tier, <b>Secret included</b>, can drop at any time while its stock lasts.</li>
+      <li id="rule-stock">Weekly member stock.</li>
+      <li>Your sticker pops up on the screen. Download it as a PNG.</li>
+    </ol>
+  </section>
+  <section class="rules2 tiers" aria-labelledby="h-tier">
+    <h2 class="sec" id="h-tier">Rarity tiers</h2>
+    <p class="quota">Five tiers, from the rarest to the most common.</p>
+    <div class="tgrid2" id="tiergrid"></div>
+  </section>
+  <div class="pnav"><span></span><button class="btn" id="to2" type="button">NEXT: ENTER USN</button></div>
+  </div>
+
+  <div class="page" id="p2" hidden>
+  <section class="rules2 signin" id="signin" aria-labelledby="h-usn">
+    <h2 class="sec" id="h-usn">Your USN</h2>
+    <form class="usnform" id="usnform" autocomplete="off">
+      <label class="sr" for="usn">Registered USN</label>
+      <input id="usn" name="usn" type="text" maxlength="64" placeholder="Enter your registered USN" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
+      <button class="btn" id="usnbtn" type="submit">ENTER</button>
+    </form>
+    <p class="quota usnhint" id="usnhint">Use the joystick to move, ENTER to confirm, BACK to go back.</p>
+    <p class="usnmsg" id="usnmsg" role="status" aria-live="polite"></p>
+    <div class="acct" id="acct" hidden>
+      <div class="who"><b id="whoname"></b><span class="chip c-rare" id="whorole"></span></div>
+      <p class="quota" id="quotatxt"></p>
+      <p class="quota" id="stocktxt"></p>
+      <div class="stockbar" id="stockbar"></div>
+    </div>
+  </section>
+
+  <div class="pnav"><button class="btn alt" id="back1" type="button">BACK</button><button class="btn" id="to3" type="button" disabled>GO TO GACHA</button></div>
+  </div>
+
+  <div class="page" id="p4" hidden>
+  <div class="pnav top"><button class="btn alt" id="back3" type="button">BACK</button><span class="who3">Curator</span></div>
+  <section class="rules2 admin" id="admin" aria-labelledby="h-admin">
+    <h2 class="sec" id="h-admin">Curator view</h2>
+    <p class="quota">Add USNs, one per line (spaces or commas also work). Pick the type before pressing ADD. USNs already on the list get the new type.</p>
+    <textarea id="roster-in" autocomplete="off" rows="6" placeholder="usn001&#10;usn002" spellcheck="false" autocapitalize="off"></textarea>
+    <div class="arow"><select id="roster-role" aria-label="Type" autocomplete="off"><option value="member" selected>Type: Member</option><option value="curator">Type: Curator</option></select><button class="btn" id="roster-add" type="button">ADD</button></div>
+    <p class="quota" id="roster-msg" role="status" aria-live="polite"></p>
+    <h3 class="sub">Who got what</h3>
+    <div id="tierlist" class="tierlist"></div>
+    <h3 class="sub">Stock left</h3>
+    <p class="quota">Member pool</p><div class="stockbar" id="astock-member"></div>
+    <h3 class="sub">Players (<span id="rcount">0</span>)</h3>
+    <div class="rwrap"><table class="rtable"><thead><tr><th>USN</th><th>Type</th><th>Latest</th><th>Gacha</th><th></th></tr></thead><tbody id="rbody"></tbody></table></div>
+  </section>
+  </div>
+
+  <div class="page" id="p3" hidden>
+  <div class="pnav top"><button class="btn alt" id="back2" type="button">MY USN</button><span class="who3" id="who3"></span><button class="btn" id="toview" type="button" hidden>RESULTS</button></div>
+  <section class="cab" aria-label="Gacha machine">
+    <img class="decor a" data-k="legendary" data-s="3" alt="">
+    <img class="decor b" data-k="epic" data-s="7" alt="">
+    <img class="decor c" data-k="mythic" data-s="2" alt="">
+    <div class="hood"><div class="led">1 gacha per member, every week.</div></div>
+    <div class="bezel">
+            <div class="crt" id="screen" aria-live="polite">
+        <div class="hearts" id="hearts" aria-hidden="true"></div>
+        <div id="load" class="load" style="display:grid"><div class="logos" aria-hidden="true"><img src="images/logo-loading.png" alt=""></div><p>LOADING</p><div class="bar"><i id="barf"></i></div></div>
+        <div id="intro" class="intro" style="display:none">
+          <p class="idate" id="date">—</p>
+          <h3 class="ititle">RARITY TIERS</h3>
+          <div class="deck ideck" id="ideck"><div class="track" id="itrack"></div></div>
+          <div class="icap" id="icap"></div>
+          <button class="btn" id="start" type="button" hidden>START</button>
+        </div>
+        <div id="mode" class="mode" style="display:none"><p class="welcome" id="welcome">WELCOME!</p><p class="mdesc">Want to try a practice round first, or go straight to your real gacha?</p><div class="mbtns"><button class="btn" id="m-try" type="button">TRY FIRST</button><button class="btn" id="m-go" type="button">GACHA NOW</button></div></div>
+        <div id="idle" style="display:none;gap:12px;justify-items:center;width:100%">
+          <p class="press" id="press">PICK YOUR STICKER</p>
+          <div class="deck" id="deck" tabindex="0" role="application" aria-label="Sticker cards. Use the arrow keys or the joystick to choose a card."></div>
+          <p class="tcap" id="tcap">Card 1 of 12</p>
+        </div>
+      </div>
+    </div>
+    <form class="panel" id="form">
+      <span class="deskTop" aria-hidden="true"></span>
+      <div class="controls">
+        <div class="stick" id="stick" tabindex="0" role="application" aria-label="Joystick. Drag it or use the arrow keys to choose a card."><span class="base"></span><span class="arm" id="arm"><i></i></span></div>
+        <button class="bk" id="vback3" type="button" aria-label="Back"><span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></span></button>
+        <button class="en" id="ent3" type="button" aria-label="Enter"><span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></span></button>
+        <button class="btn gobtn rn" id="go" type="submit"><img src="images/icon-gacha.png" alt=""><span>GACHA</span></button>
+        <div class="minis" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      </div>
+    </form>
+    <div class="kick">
+      <div class="l"><small>TRIES LEFT</small><span class="v" id="left">∞</span><span class="s" id="tmode"></span></div>
+    </div>
+    <p class="gmsg" id="gmsg" role="status" aria-live="polite"></p>
+    <div class="tray"><div class="slot" id="slot"><img id="trayimg" class="dropimg" alt="Your sticker. Tap to open." hidden></div></div>
+  </section>
+        <section class="result resbox" id="result" hidden aria-live="polite">
+          <p class="note" id="again" hidden></p>
+          <p class="rtitle">YOUR STICKER</p>
+    <img id="img" alt="">
+          <span class="badge" id="badge"></span>
+          <div class="thanks"><p class="tk-h">WEEK 1 WAS AMAZING BECAUSE OF YOU!!</p><p class="tk-p">THANK YOU for giving it everything you had and joining EVERY activity in Week 1!! Every single step you took counts, and we are SO PROUD of you!! Keep that fire burning, because the best is yet to come!! We LOVE having you in this culture!!</p><p class="tk-from">With love, the Curators</p></div>
+          <button class="btn" id="dl" type="button">DOWNLOAD PNG</button>
+          <button class="btn alt" id="more" type="button">PULL AGAIN</button>
+          <p class="save-hint" id="savehint" hidden>Press and hold (or right-click) the image to save it as a PNG.</p>
+        </section>
+
+  </div>
+  <div class="wm" aria-hidden="true"><img src="images/logo-watermark-1.png" alt=""><img src="images/logo-watermark-2.png" alt=""></div>
+</div>
+
+</div>
+<script>
+/* selalu muat file terbaru (tanpa cache) supaya update langsung muncul saat halaman dibuka/refresh */
+(function(){var v=Date.now();["sticker-data","roster","gacha-order","firebase-config","https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js","https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js","firebase-db","localdb","app","stage-art","deco","controls"].forEach(function(n){var u=/^https:/.test(n)?n:"js/"+n+".js?v="+v;document.write('<script src="'+u+'"><\/script>');});})();
+</script>
+</body>
+</html>
